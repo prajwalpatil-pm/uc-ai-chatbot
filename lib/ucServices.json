@@ -1,0 +1,909 @@
+{
+ "generated_from": "urban_company_services_json (public, logged-out pages; no prices or offers)",
+ "services": [
+  {
+   "id": "svc_01",
+   "category": "AC & Appliance Repair",
+   "name": "AC Service & Repair",
+   "description": "Foam & power jet cleaning, power jet servicing, anti-rust deep clean, AC repair for split and window units, gas leak fixing & ac gas refill, and installation / uninstallation",
+   "url": "https://www.urbancompany.com/bangalore-ac-service-repair-varthur",
+   "covers": [
+    "AC not cooling"
+   ],
+   "note": "Public pages state a 30-day warranty on AC services.",
+   "verified_steps": [
+    {
+     "stage": "Entry & Category Selection",
+     "action": "Open the Urban Company website or app and navigate to the 'AC Service & Repair' section for the relevant city/locality.",
+     "asks": [
+      "City / locality (implied via city or 'near me' landing page)"
+     ]
+    },
+    {
+     "stage": "Service Variant Selection",
+     "action": "Browse or search the list of AC services and select the specific service needed.",
+     "asks": [
+      "Desired service type / AC unit type (split or window)"
+     ]
+    },
+    {
+     "stage": "Scheduling",
+     "action": "Pick a convenient date and time slot for the technician visit.",
+     "asks": [
+      "Preferred time slot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_02",
+   "category": "AC & Appliance Repair",
+   "name": "Washing machine check-up",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [
+    "washing machine error"
+   ],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Washing machine check-up'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_03",
+   "category": "AC & Appliance Repair",
+   "name": "Water Purifier Service & Installation",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Water Purifier Service & Installation'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_04",
+   "category": "AC & Appliance Repair",
+   "name": "Refrigerator check-up",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Refrigerator check-up'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_05",
+   "category": "AC & Appliance Repair",
+   "name": "Gas stove check-up / Stove Service & Repair",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Gas stove check-up / Stove Service & Repair'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_06",
+   "category": "AC & Appliance Repair",
+   "name": "Laptop Repair",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Laptop Repair'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_07",
+   "category": "AC & Appliance Repair",
+   "name": "Geyser check-up",
+   "description": "Visitation fee will be adjusted in the final repair quote",
+   "url": "https://www.urbancompany.com/bangalore-geyser-reapir-marathahalli",
+   "covers": [
+    "geyser not heating"
+   ],
+   "note": "Public page states up to 30 days warranty on Geyser Service & Repair; excludes gas geysers.",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Geyser check-up'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_08",
+   "category": "AC & Appliance Repair",
+   "name": "Geyser service",
+   "description": "Exterior & interior cleaning with descaling of the geyser. We do not service gas geysers",
+   "url": "https://www.urbancompany.com/bangalore-geyser-reapir-marathahalli",
+   "covers": [
+    "geyser not heating"
+   ],
+   "note": "Public page states up to 30 days warranty on Geyser Service & Repair; explicitly does not service gas geysers.",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Geyser service'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_09",
+   "category": "AC & Appliance Repair",
+   "name": "Geyser installation / Geyser uninstallation",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore-geyser-reapir-marathahalli",
+   "covers": [],
+   "note": "Public page states up to 30 days warranty on Geyser Service & Repair.",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Geyser installation / Geyser uninstallation'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_10",
+   "category": "Electrician, Plumber & Carpenter (Home repairs & upgrades)",
+   "name": "Tap repair",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [
+    "dripping tap"
+   ],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Tap repair'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_11",
+   "category": "Electrician, Plumber & Carpenter (Home repairs & upgrades)",
+   "name": "Drill (per hole)",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Drill (per hole)'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_12",
+   "category": "Electrician, Plumber & Carpenter (Home repairs & upgrades)",
+   "name": "Switch replace/install",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [
+    "loose switch"
+   ],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Switch replace/install'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_13",
+   "category": "Electrician, Plumber & Carpenter (Home repairs & upgrades)",
+   "name": "Plumber consultation",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [
+    "dripping tap"
+   ],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Plumber consultation'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_14",
+   "category": "Electrician, Plumber & Carpenter (Home repairs & upgrades)",
+   "name": "Carpenters consultation",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Carpenters consultation'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_15",
+   "category": "Electrician, Plumber & Carpenter (Home repairs & upgrades)",
+   "name": "Electrician consultation",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [
+    "loose switch"
+   ],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Electrician consultation'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_16",
+   "category": "Electrician, Plumber & Carpenter (Home repairs & upgrades)",
+   "name": "Wall panels consultation (Statement walls)",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Wall panels consultation (Statement walls)'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_17",
+   "category": "Electrician, Plumber & Carpenter (Home repairs & upgrades)",
+   "name": "Double bed assembly",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Double bed assembly'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_18",
+   "category": "Cleaning essentials / Full Home/ By Room Cleaning",
+   "name": "Unfurnished apartment - Home deep cleaning",
+   "description": "Cleaning & stain removal from rooms, kitchen, bathroom & balcony. Machine floor scrubbing & dusting of walls & ceilings",
+   "url": "https://www.urbancompany.com/bangalore-professional-home-cleaning",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Scope Selection",
+     "action": "Navigate to the Home Cleaning section and select 'Unfurnished apartment - Home deep cleaning'.",
+     "asks": [
+      "City / locality",
+      "Property type / furnished status or specific room/item scope"
+     ]
+    },
+    {
+     "stage": "Scheduling & Location",
+     "action": "Choose a convenient time slot and specify the service location.",
+     "asks": [
+      "Preferred time slot",
+      "Location"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_19",
+   "category": "Cleaning essentials / Full Home/ By Room Cleaning",
+   "name": "Furnished apartment - Home deep cleaning",
+   "description": "Cleaning & stain removal from rooms, kitchen, bathroom & balcony. Machine floor scrubbing & dusting of walls & ceilings",
+   "url": "https://www.urbancompany.com/bangalore-professional-home-cleaning",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Scope Selection",
+     "action": "Navigate to the Home Cleaning section and select 'Furnished apartment - Home deep cleaning'.",
+     "asks": [
+      "City / locality",
+      "Property type / furnished status or specific room/item scope"
+     ]
+    },
+    {
+     "stage": "Scheduling & Location",
+     "action": "Choose a convenient time slot and specify the service location.",
+     "asks": [
+      "Preferred time slot",
+      "Location"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_20",
+   "category": "Cleaning essentials / Full Home/ By Room Cleaning",
+   "name": "Unfurnished bungalow / Furnished bungalow",
+   "description": "Cleaning of rooms, floor, bathroom, kitchen, balcony, porch & terrace. Machine floor scrubbing & dusting of walls & ceilings",
+   "url": "https://www.urbancompany.com/bangalore-professional-home-cleaning",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Scope Selection",
+     "action": "Navigate to the Home Cleaning section and select 'Unfurnished bungalow / Furnished bungalow'.",
+     "asks": [
+      "City / locality",
+      "Property type / furnished status or specific room/item scope"
+     ]
+    },
+    {
+     "stage": "Scheduling & Location",
+     "action": "Choose a convenient time slot and specify the service location.",
+     "asks": [
+      "Preferred time slot",
+      "Location"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_21",
+   "category": "Cleaning essentials / Full Home/ By Room Cleaning",
+   "name": "Partial home cleaning",
+   "description": "Choose from bathroom, bedroom, kitchen, living room & balcony. Pick from upholstery & sofa, appliance cleaning",
+   "url": "https://www.urbancompany.com/bangalore-professional-home-cleaning",
+   "covers": [
+    "sofa deep clean"
+   ],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Scope Selection",
+     "action": "Navigate to the Home Cleaning section and select 'Partial home cleaning'.",
+     "asks": [
+      "City / locality",
+      "Property type / furnished status or specific room/item scope"
+     ]
+    },
+    {
+     "stage": "Scheduling & Location",
+     "action": "Choose a convenient time slot and specify the service location.",
+     "asks": [
+      "Preferred time slot",
+      "Location"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_22",
+   "category": "Cleaning essentials / Full Home/ By Room Cleaning",
+   "name": "Intense cleaning (2 bathroom)",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Scope Selection",
+     "action": "Navigate to the Home Cleaning section and select 'Intense cleaning (2 bathroom)'.",
+     "asks": [
+      "City / locality",
+      "Property type / furnished status or specific room/item scope"
+     ]
+    },
+    {
+     "stage": "Scheduling & Location",
+     "action": "Choose a convenient time slot and specify the service location.",
+     "asks": [
+      "Preferred time slot",
+      "Location"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_23",
+   "category": "Cleaning essentials / Full Home/ By Room Cleaning",
+   "name": "Fabric sofa cleaning",
+   "description": "Deep clean and sanitize your sofas, removing dirt, dust, and allergens effectively",
+   "url": "https://www.urbancompany.com/bangalore-professional-home-cleaning",
+   "covers": [
+    "sofa deep clean"
+   ],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Scope Selection",
+     "action": "Navigate to the Home Cleaning section and select 'Fabric sofa cleaning'.",
+     "asks": [
+      "City / locality",
+      "Property type / furnished status or specific room/item scope"
+     ]
+    },
+    {
+     "stage": "Scheduling & Location",
+     "action": "Choose a convenient time slot and specify the service location.",
+     "asks": [
+      "Preferred time slot",
+      "Location"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_24",
+   "category": "Cleaning essentials / Full Home/ By Room Cleaning",
+   "name": "Ceiling fan cleaning / Fan cleaning",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Scope Selection",
+     "action": "Navigate to the Home Cleaning section and select 'Ceiling fan cleaning / Fan cleaning'.",
+     "asks": [
+      "City / locality",
+      "Property type / furnished status or specific room/item scope"
+     ]
+    },
+    {
+     "stage": "Scheduling & Location",
+     "action": "Choose a convenient time slot and specify the service location.",
+     "asks": [
+      "Preferred time slot",
+      "Location"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_25",
+   "category": "Cleaning essentials / Full Home/ By Room Cleaning",
+   "name": "Kitchen/Bathroom pest control (includes utensil removal)",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [
+    "cockroaches"
+   ],
+   "note": "Dedicated pest control page returned only a generic meta description without sub-service details.",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Kitchen/Bathroom pest control (includes utensil removal)'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_26",
+   "category": "Cleaning essentials / Full Home/ By Room Cleaning",
+   "name": "Car Cleaning",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Scope Selection",
+     "action": "Navigate to the Home Cleaning section and select 'Car Cleaning'.",
+     "asks": [
+      "City / locality",
+      "Property type / furnished status or specific room/item scope"
+     ]
+    },
+    {
+     "stage": "Scheduling & Location",
+     "action": "Choose a convenient time slot and specify the service location.",
+     "asks": [
+      "Preferred time slot",
+      "Location"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_27",
+   "category": "Rooms/walls Painting",
+   "name": "Few walls painting / Room painting (1 wall, 2 or more walls, Bedroom, Living room, Kitchen, Bathroom, Balcony, 1–4 BHK Painting)",
+   "description": "Painting of selected walls or rooms (e.g., bedroom, living room, kitchen, bathroom, lobby, door, grill, cabinet, metal gate/shutter)",
+   "url": "https://www.urbancompany.com/bangalore-painting-shp-sku",
+   "covers": [
+    "wall paint peeling"
+   ],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Scope & Sub-Service Selection",
+     "action": "Open the Rooms/walls Painting page and select 'Few walls painting / Room painting'.",
+     "asks": [
+      "Number of walls / specific rooms or BHK size",
+      "Surface/service scope (painting, waterproofing, or tile grouting)"
+     ]
+    },
+    {
+     "stage": "Colour & Preference Selection",
+     "action": "Browse available colour options (where applicable for painting services).",
+     "asks": [
+      "Preferred colours (for painting scope)"
+     ]
+    },
+    {
+     "stage": "Scheduling",
+     "action": "Choose a time slot that suits you.",
+     "asks": [
+      "Preferred time slot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_28",
+   "category": "Rooms/walls Painting",
+   "name": "Terrace/Exterior Painting",
+   "description": "Ideal for Exterior Walls/Terrace painting & waterproofing",
+   "url": "https://www.urbancompany.com/bangalore-painting-shp-sku",
+   "covers": [
+    "wall paint peeling"
+   ],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Scope & Sub-Service Selection",
+     "action": "Open the Rooms/walls Painting page and select 'Terrace/Exterior Painting'.",
+     "asks": [
+      "Number of walls / specific rooms or BHK size",
+      "Surface/service scope (painting, waterproofing, or tile grouting)"
+     ]
+    },
+    {
+     "stage": "Colour & Preference Selection",
+     "action": "Browse available colour options (where applicable for painting services).",
+     "asks": [
+      "Preferred colours (for painting scope)"
+     ]
+    },
+    {
+     "stage": "Scheduling",
+     "action": "Choose a time slot that suits you.",
+     "asks": [
+      "Preferred time slot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_29",
+   "category": "Rooms/walls Painting",
+   "name": "Wall waterproofing",
+   "description": "This solution is not intended for active leakage conditions",
+   "url": "https://www.urbancompany.com/bangalore-painting-shp-sku",
+   "covers": [
+    "damp wall",
+    "wall paint peeling"
+   ],
+   "note": "Public page explicitly states: 'This solution is not intended for active leakage conditions.'",
+   "verified_steps": [
+    {
+     "stage": "Scope & Sub-Service Selection",
+     "action": "Open the Rooms/walls Painting page and select 'Wall waterproofing'.",
+     "asks": [
+      "Number of walls / specific rooms or BHK size",
+      "Surface/service scope (painting, waterproofing, or tile grouting)"
+     ]
+    },
+    {
+     "stage": "Colour & Preference Selection",
+     "action": "Browse available colour options (where applicable for painting services).",
+     "asks": [
+      "Preferred colours (for painting scope)"
+     ]
+    },
+    {
+     "stage": "Scheduling",
+     "action": "Choose a time slot that suits you.",
+     "asks": [
+      "Preferred time slot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_30",
+   "category": "Rooms/walls Painting",
+   "name": "Terrace waterproofing",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore-painting-shp-sku",
+   "covers": [],
+   "note": "Listed under Waterproofing & grouting on the public painting page.",
+   "verified_steps": [
+    {
+     "stage": "Scope & Sub-Service Selection",
+     "action": "Open the Rooms/walls Painting page and select 'Terrace waterproofing'.",
+     "asks": [
+      "Number of walls / specific rooms or BHK size",
+      "Surface/service scope (painting, waterproofing, or tile grouting)"
+     ]
+    },
+    {
+     "stage": "Colour & Preference Selection",
+     "action": "Browse available colour options (where applicable for painting services).",
+     "asks": [
+      "Preferred colours (for painting scope)"
+     ]
+    },
+    {
+     "stage": "Scheduling",
+     "action": "Choose a time slot that suits you.",
+     "asks": [
+      "Preferred time slot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_31",
+   "category": "Rooms/walls Painting",
+   "name": "Tile grouting",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore-painting-shp-sku",
+   "covers": [],
+   "note": "Listed under Waterproofing & grouting on the public painting page.",
+   "verified_steps": [
+    {
+     "stage": "Scope & Sub-Service Selection",
+     "action": "Open the Rooms/walls Painting page and select 'Tile grouting'.",
+     "asks": [
+      "Number of walls / specific rooms or BHK size",
+      "Surface/service scope (painting, waterproofing, or tile grouting)"
+     ]
+    },
+    {
+     "stage": "Colour & Preference Selection",
+     "action": "Browse available colour options (where applicable for painting services).",
+     "asks": [
+      "Preferred colours (for painting scope)"
+     ]
+    },
+    {
+     "stage": "Scheduling",
+     "action": "Choose a time slot that suits you.",
+     "asks": [
+      "Preferred time slot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_32",
+   "category": "Native Smart Products",
+   "name": "Native Water Purifier",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "For Native products bought on Amazon needing installation help, a support phone number (080-45682357) is listed on public pages.",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Native Water Purifier'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_33",
+   "category": "Native Smart Products",
+   "name": "Native Smart Lock",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "For Native products bought on Amazon needing installation help, a support phone number (080-45682357) is listed on public pages.",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Native Smart Lock'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_34",
+   "category": "Native Smart Products",
+   "name": "Native Air Conditioner",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "For Native products bought on Amazon needing installation help, a support phone number (080-45682357) is listed on public pages.",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Native Air Conditioner'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_35",
+   "category": "InstaHelp by UC",
+   "name": "InstaHelp by UC",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'InstaHelp by UC'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_36",
+   "category": "Salon for women",
+   "name": "Hair Studio for Women / Threading / Peel-off face waxing / Cirepil PR Visage face wax",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Hair Studio for Women / Threading / Peel-off face waxing / Cirepil PR Visage face wax'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_37",
+   "category": "Spa / Massage",
+   "name": "Stress relief Swedish massage / Deep tissue pain relief massage / Abhyangam full body stress relief massage / Vedic signature full body pain relief massage",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Stress relief Swedish massage / Deep tissue pain relief massage / Abhyangam full body stress relief massage / Vedic signature full body pain relief massage'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svc_38",
+   "category": "Salon for men",
+   "name": "Haircut for men / Beard trimming & styling / Grooming essentials",
+   "description": "",
+   "url": "https://www.urbancompany.com/bangalore",
+   "covers": [],
+   "note": "",
+   "verified_steps": [
+    {
+     "stage": "Entry & Service Selection",
+     "action": "Visit the public city/category page and select 'Haircut for men / Beard trimming & styling / Grooming essentials'.",
+     "asks": [
+      "City / location (via city landing page)",
+      "Service selection"
+     ]
+    }
+   ]
+  }
+ ],
+ "policies": {
+  "reschedule": "Customers can reschedule their booking through the Urban Company app or website using the 'Help Center'. Specific Indian cutoff times or fees were not found on public India pages.",
+  "cancel": "Customers can cancel their booking through the Urban Company app or website via the 'Help Center'. Specific Indian cancellation windows or fee schedules were not found on public India pages.",
+  "service_quality_issue": "Public pages mention an Urban Company Insurance Protection Programme covering damages during service delivery (only for services paid online, not cash, and not cancelled requests). Customers can report issues via the 'NEED HELP' button in the project or via the Help Center.",
+  "reach_support": "Customers can reach the support team through the 'Help Center' on the app or website. Public AC FAQ pages state dedicated support agents are available from 8 a.m. to 10 p.m. daily."
+ }
+}

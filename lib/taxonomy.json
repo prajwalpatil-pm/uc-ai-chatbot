@@ -1,0 +1,572 @@
+[
+ {
+  "id": "ac_not_cooling",
+  "name": "AC not cooling",
+  "symptoms": [
+   "ac not cooling",
+   "ac running but warm",
+   "ac not working"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "If the AC came with the flat, servicing is often shared; check your agreement.",
+  "safety": "none",
+  "expectations": [
+   "The technician should check the unit and explain the cause before work",
+   "UC's public page mentions a warranty on AC services"
+  ],
+  "prep": [
+   "Check that the filters are not blocked",
+   "Check the outdoor unit is running",
+   "Clear space around the indoor unit",
+   "Note the AC type (split or window)"
+  ],
+  "services": [
+   "svc_01"
+  ],
+  "next_needs": [
+   {
+    "item": "AC servicing before summer",
+    "why": "Units unused for months often need a service first"
+   }
+  ]
+ },
+ {
+  "id": "washing_machine_issue",
+  "name": "Washing machine error or stopped",
+  "symptoms": [
+   "washing machine error",
+   "machine stopped mid cycle",
+   "not draining"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Appliances provided with the flat are often the landlord's responsibility; your own appliance is yours. Check your agreement.",
+  "safety": "caution",
+  "expectations": [
+   "A check-up should find the cause before any repair is agreed"
+  ],
+  "prep": [
+   "Note the error code",
+   "Check power and the drain hose",
+   "Do not open panels yourself"
+  ],
+  "services": [
+   "svc_02"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "water_purifier_issue",
+  "name": "Water purifier not working or needs service",
+  "symptoms": [
+   "ro not working",
+   "water purifier service",
+   "purifier leaking"
+  ],
+  "default_owner": "tenant_self",
+  "owner_note": "Often the tenant's if it is yours; the landlord's if it came with the flat.",
+  "safety": "none",
+  "expectations": [
+   "The technician should check filters and water flow"
+  ],
+  "prep": [
+   "Note the brand and model",
+   "Turn off the water supply to the unit if it is leaking"
+  ],
+  "services": [
+   "svc_03"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "fridge_issue",
+  "name": "Refrigerator not cooling or noisy",
+  "symptoms": [
+   "fridge not cooling",
+   "refrigerator problem"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Provided appliances are often the landlord's; your own is yours. Check your agreement.",
+  "safety": "none",
+  "expectations": [
+   "A check-up should identify the cause first"
+  ],
+  "prep": [
+   "Check the plug and socket",
+   "Do not defrost with sharp tools"
+  ],
+  "services": [
+   "svc_04"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "gas_stove_issue",
+  "name": "Gas stove or burner problem",
+  "symptoms": [
+   "stove not lighting",
+   "burner clogged",
+   "gas stove repair"
+  ],
+  "default_owner": "tenant_self",
+  "owner_note": "Usually yours if the stove is yours; the landlord's if it came with the flat.",
+  "safety": "caution",
+  "expectations": [
+   "The technician should check the burners and connections"
+  ],
+  "prep": [
+   "Turn the gas supply off at the regulator when not in use",
+   "If you smell gas, leave and call for help"
+  ],
+  "services": [
+   "svc_05"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "geyser_not_heating",
+  "name": "Geyser not heating",
+  "symptoms": [
+   "geyser not heating",
+   "no hot water",
+   "geyser tripping"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Provided fixtures are often the landlord's; check your agreement.",
+  "safety": "caution",
+  "expectations": [
+   "A check-up should find the cause (element, thermostat or supply) before repair",
+   "UC's public page mentions a warranty on geyser service and repair"
+  ],
+  "prep": [
+   "Switch the geyser off at the wall",
+   "Check the MCB has not tripped",
+   "Do not open the unit"
+  ],
+  "services": [
+   "svc_07",
+   "svc_08"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "geyser_install_replace",
+  "name": "Geyser installation or removal",
+  "symptoms": [
+   "install geyser",
+   "replace geyser",
+   "remove geyser"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "If you are replacing a provided fixture, agree with the landlord first.",
+  "safety": "caution",
+  "expectations": [
+   "Installation should include safe mounting and a pressure and leak check"
+  ],
+  "prep": [
+   "Confirm the mounting wall can bear the weight",
+   "Agree with the landlord before replacing a provided geyser"
+  ],
+  "services": [
+   "svc_09"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "tap_leak",
+  "name": "Dripping or leaking tap",
+  "symptoms": [
+   "tap dripping",
+   "tap leaking",
+   "paani tapak raha hai"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Typically the landlord's if it is a fixture or wear and tear; damage you caused is usually yours. Check your agreement.",
+  "safety": "none",
+  "expectations": [
+   "The professional should test for leaks before leaving"
+  ],
+  "prep": [
+   "Close the isolation valve under the sink",
+   "Place a bucket underneath",
+   "Note when the dripping started"
+  ],
+  "services": [
+   "svc_10",
+   "svc_13"
+  ],
+  "next_needs": [
+   {
+    "item": "Check other taps and the flush for leaks",
+    "why": "Older fittings in a rental often wear together"
+   }
+  ]
+ },
+ {
+  "id": "pipe_leak_plumbing",
+  "name": "Pipe leak or plumbing problem",
+  "symptoms": [
+   "pipe leak",
+   "pipe se paani leak",
+   "blocked drain",
+   "low water pressure"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Typically the landlord's if it is a fixture or wear and tear; damage you caused is usually yours. Check your agreement.",
+  "safety": "caution",
+  "expectations": [
+   "A consultation should find the source before any repair is agreed"
+  ],
+  "prep": [
+   "Close the nearest valve or the main if it is flooding",
+   "Place a bucket and switch off sockets near the water",
+   "Take a photo of the leak"
+  ],
+  "services": [
+   "svc_13"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "ceiling_leak",
+  "name": "Water dripping from the ceiling",
+  "symptoms": [
+   "ceiling leak",
+   "water from ceiling",
+   "seepage from above"
+  ],
+  "default_owner": "society_rwa",
+  "owner_note": "Often a common pipe or the flat above; tell your landlord and the society. Check your agreement.",
+  "safety": "caution",
+  "expectations": [
+   "The source should be found before any repair; it may not be inside your flat"
+  ],
+  "prep": [
+   "Ask whether the flat above has a leak",
+   "Keep light fittings and sockets away from the water",
+   "Take photos with dates"
+  ],
+  "services": [
+   "svc_13"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "damp_wall_seepage",
+  "name": "Damp or seeping wall",
+  "symptoms": [
+   "damp wall",
+   "wall seepage",
+   "seelan",
+   "patchy wall"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Depends on the cause (pipe inside the wall, rain from outside, or the flat above). Check your agreement.",
+  "safety": "caution",
+  "expectations": [
+   "The source should be found before repainting",
+   "UC's public page says wall waterproofing is not intended for active leakage"
+  ],
+  "prep": [
+   "Note where and since when",
+   "Take photos for the landlord",
+   "Check whether it worsens after rain"
+  ],
+  "services": [
+   "svc_29",
+   "svc_27"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "paint_peeling_refresh",
+  "name": "Peeling paint or repainting walls",
+  "symptoms": [
+   "paint peeling",
+   "repaint",
+   "wall colour"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Repainting is often agreed with the landlord, especially at move-out. Check your agreement.",
+  "safety": "none",
+  "expectations": [
+   "Peeling paint can be a symptom of damp; find the cause before repainting"
+  ],
+  "prep": [
+   "Check for damp behind the paint",
+   "Take photos",
+   "Ask the landlord before repainting"
+  ],
+  "services": [
+   "svc_27",
+   "svc_28"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "switch_loose_replace",
+  "name": "Loose or broken switch or socket",
+  "symptoms": [
+   "switch loose",
+   "socket broken",
+   "switch not working"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Fixtures are often the landlord's; check your agreement.",
+  "safety": "caution",
+  "expectations": [
+   "A licensed electrician should handle this; do not open the switchboard yourself"
+  ],
+  "prep": [
+   "Switch off the MCB for that circuit if safe",
+   "Note which switch it is"
+  ],
+  "services": [
+   "svc_12",
+   "svc_15"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "electrical_general",
+  "name": "Electrical fault or tripping",
+  "symptoms": [
+   "mcb tripping",
+   "lights flickering",
+   "power fault"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Wiring faults are often the landlord's; check your agreement.",
+  "safety": "caution",
+  "expectations": [
+   "An electrician should find the fault before repair"
+  ],
+  "prep": [
+   "Note when the tripping happens",
+   "Unplug appliances on that circuit",
+   "Do not open the switchboard"
+  ],
+  "services": [
+   "svc_15"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "drilling_hanging",
+  "name": "Drilling holes or hanging items",
+  "symptoms": [
+   "drill hole",
+   "hang tv",
+   "curtain rods",
+   "shelf"
+  ],
+  "default_owner": "tenant_self",
+  "owner_note": "Usually yours, but check whether your agreement allows drilling.",
+  "safety": "none",
+  "expectations": [
+   "Mark positions before drilling; check for pipes and wires"
+  ],
+  "prep": [
+   "Decide the positions",
+   "Check the agreement on wall damage"
+  ],
+  "services": [
+   "svc_11"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "carpentry_furniture",
+  "name": "Carpentry or furniture assembly",
+  "symptoms": [
+   "bed assembly",
+   "carpenter",
+   "door not closing",
+   "furniture repair"
+  ],
+  "default_owner": "tenant_self",
+  "owner_note": "Your own furniture is yours; built-in fittings are often the landlord's.",
+  "safety": "none",
+  "expectations": [
+   "A consultation can clarify the work needed"
+  ],
+  "prep": [
+   "Keep the parts and instructions together",
+   "Measure the space"
+  ],
+  "services": [
+   "svc_14",
+   "svc_17"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "deep_clean_home",
+  "name": "Home deep cleaning",
+  "symptoms": [
+   "deep clean",
+   "full house cleaning",
+   "move in cleaning",
+   "cleaning before guests"
+  ],
+  "default_owner": "tenant_self",
+  "owner_note": "Usually the tenant's; some agreements require professional cleaning at move-out.",
+  "safety": "none",
+  "expectations": [
+   "Choose furnished or unfurnished as it applies to your home"
+  ],
+  "prep": [
+   "Clear surfaces and valuables",
+   "Note problem stains",
+   "Plan for ventilation"
+  ],
+  "services": [
+   "svc_18",
+   "svc_19",
+   "svc_20",
+   "svc_21",
+   "svc_22"
+  ],
+  "next_needs": [
+   {
+    "item": "Pest check in kitchen and bathrooms",
+    "why": "A deep clean often shows where pests enter"
+   }
+  ]
+ },
+ {
+  "id": "sofa_cleaning",
+  "name": "Sofa or fabric cleaning",
+  "symptoms": [
+   "sofa cleaning",
+   "sofa smell",
+   "musty sofa",
+   "mattress smell"
+  ],
+  "default_owner": "tenant_self",
+  "owner_note": "Usually the tenant's.",
+  "safety": "none",
+  "expectations": [
+   "Fabric type affects the method"
+  ],
+  "prep": [
+   "Note stains and the fabric type",
+   "Clear the area around the sofa"
+  ],
+  "services": [
+   "svc_23"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "fan_cleaning",
+  "name": "Ceiling fan cleaning",
+  "symptoms": [
+   "fan cleaning",
+   "dusty fan"
+  ],
+  "default_owner": "tenant_self",
+  "owner_note": "Usually the tenant's.",
+  "safety": "none",
+  "expectations": [
+   "Fans are usually cleaned on site"
+  ],
+  "prep": [
+   "Clear the area under the fan"
+  ],
+  "services": [
+   "svc_24"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "pest_cockroach",
+  "name": "Cockroaches or pests",
+  "symptoms": [
+   "cockroaches",
+   "pest",
+   "insects in kitchen",
+   "drain pests"
+  ],
+  "default_owner": "tenant_self",
+  "owner_note": "Often the tenant's for routine pest control; check your agreement.",
+  "safety": "none",
+  "expectations": [
+   "Kitchen and bathroom pest control may require removing utensils"
+  ],
+  "prep": [
+   "Clear under-sink areas and cabinets",
+   "Seal food",
+   "Note where you see them"
+  ],
+  "services": [
+   "svc_25"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "tile_grout_bathroom",
+  "name": "Tile grouting or bathroom tiles",
+  "symptoms": [
+   "tile grouting",
+   "grout cracked",
+   "bathroom tiles"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Often the landlord's if it is wear and tear; check your agreement.",
+  "safety": "none",
+  "expectations": [
+   "Tile grouting is listed under waterproofing and grouting on UC's public painting page"
+  ],
+  "prep": [
+   "Take photos of the cracks",
+   "Check for damp near the tiles"
+  ],
+  "services": [
+   "svc_31"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "terrace_waterproofing",
+  "name": "Terrace waterproofing",
+  "symptoms": [
+   "terrace leak",
+   "roof seepage"
+  ],
+  "default_owner": "landlord",
+  "owner_note": "Roof and terrace work is usually the landlord's or society's. Check your agreement.",
+  "safety": "none",
+  "expectations": [
+   "This is usually decided with the landlord or society"
+  ],
+  "prep": [
+   "Take photos",
+   "Ask the landlord or society first"
+  ],
+  "services": [
+   "svc_30"
+  ],
+  "next_needs": []
+ },
+ {
+  "id": "wall_panels",
+  "name": "Wall panels or statement walls",
+  "symptoms": [
+   "wall panels",
+   "accent wall"
+  ],
+  "default_owner": "tenant_self",
+  "owner_note": "A change to the flat needs the landlord's agreement.",
+  "safety": "none",
+  "expectations": [
+   "A consultation can clarify the work"
+  ],
+  "prep": [
+   "Ask the landlord first"
+  ],
+  "services": [
+   "svc_16"
+  ],
+  "next_needs": []
+ }
+]
