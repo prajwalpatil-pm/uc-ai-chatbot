@@ -10,10 +10,19 @@ function Guide({ guide }: { guide: any }) {
     <div className="anim-rise flex max-w-[95%] flex-col gap-2">
       {guide.services.map((s: any) => (
         <article key={s.id} className="rounded-2xl border border-line bg-white p-3 shadow-sm">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-sky-deep">How to book</div>
+          <div className="text-[11px] font-bold uppercase tracking-wide text-sky-deep">{guide.showSteps ? "How to book" : "Recommended service"}</div>
           <h3 className="mt-0.5 text-[15px] font-bold leading-tight">{s.name.split("/")[0].trim()}</h3>
           <p className="text-[12px] text-ink-soft">{s.category.replace(/\(.*\)/, "").trim()}</p>
-          {s.steps?.length > 0 && (
+          {!guide.showSteps && s.covers?.length > 0 && (
+            <div className="mt-2">
+              <div className="text-[12px] font-semibold">What is covered</div>
+              <ul className="mt-1 space-y-1">
+                {s.covers.map((c: string, i: number) => <li key={i} className="flex gap-2 text-[13px] leading-[18px]"><Icon name="check" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-eta-emerald" stroke={2.4} /><span>{c}</span></li>)}
+              </ul>
+              {s.note && <p className="mt-1.5 text-[12px] italic text-ink-soft">{s.note}</p>}
+            </div>
+          )}
+          {guide.showSteps && s.steps?.length > 0 && (
             <ol className="mt-2 space-y-1.5">
               {s.steps.map((st: any, i: number) => (
                 <li key={i} className="flex gap-2.5 text-[13px] leading-[18px]">
@@ -23,12 +32,9 @@ function Guide({ guide }: { guide: any }) {
               ))}
             </ol>
           )}
-          <a href={s.url} target="_blank" rel="noreferrer" className="press mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-ink px-4 text-[14px] font-semibold text-white ring-1 ring-accent-cyan/60">
-            Open on Urban Company <Icon name="external" className="h-4 w-4 text-accent-cyan" />
-          </a>
         </article>
       ))}
-      <p className="px-1 text-[11.5px] leading-4 text-ink-soft">{guide.gateNote}</p>
+      {guide.gateNote && <p className="px-1 text-[11.5px] leading-4 text-ink-soft">{guide.gateNote}</p>}
     </div>
   );
 }

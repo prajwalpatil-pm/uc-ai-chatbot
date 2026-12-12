@@ -63,18 +63,19 @@ export async function POST(req: Request) {
   if (!out)
     return NextResponse.json({ kind: "error", text: "UC AI could not answer right now. Please try again in a moment.", errors });
 
-  const services = out.intent === "recommend"
+  const services = (out.intent === "recommend" || out.intent === "steps")
     ? (out.service_ids ?? []).map((id: string) => findService(id)).filter(Boolean) : [];
   return NextResponse.json({
     kind: "reply", used, redacted: found,
     intent: out.intent,
     text: String(out.reply).slice(0, 600),
-    options: out.intent === "ask" ? (out.options ?? []).slice(0, 4) : [],
+    options: out.intent === "ask" || out.intent === "recommend" ? (out.options ?? []).slice(0, 4) : [],
     help: out.intent === "complaint" ? (policies?.reach_support ?? "Use the Help Center in the Urban Company app or website.") : null,
     guide: services.length
       ? {
-          services: services.map((x: any) => ({ id: x.id, name: x.name, category: x.category, url: x.url || "https://www.urbancompany.com", note: x.note, steps: (x.verified_steps ?? []).slice(0, 6) })),
-          gateNote: "After these, Urban Company asks you to log in and enter your address and payment. Those screens are not public, so UC AI cannot describe them.",
+          showSteps: out.intent === "steps",
+          services: services.map((x: any) => ({ id: x.id, name: x.name, category: x.category, covers: (x.covers?.length ? x.covers : [x.description].filter(Boolean)).slice(0, 5), note: x.note, steps: out.intent === "steps" ? (x.verified_steps ?? []).slice(0, 6) : [] })),
+          gateNote: out.intent !== "steps" ? null : "After these, Urban Company asks you to log in and enter your address and payment. Those screens are not public, so UC AI cannot describe them.",
         }
       : null,
   });
