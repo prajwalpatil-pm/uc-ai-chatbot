@@ -6,10 +6,10 @@ import Sheet from "./Sheet";
 import BotCards from "./BotCards";
 
 type Msg = { role: "user" | "bot"; text?: string; res?: any };
+const STARTERS = ["AC not cooling", "Plumber needed", "Home cleaning", "Salon at home", "Painting"];
 
 export default function ChatSheet({ open, onClose, query }: { open: boolean; onClose: () => void; query: { text: string; nonce: number } | null }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
-  const [thread, setThread] = useState<string[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState("");
@@ -18,16 +18,15 @@ export default function ChatSheet({ open, onClose, query }: { open: boolean; onC
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [msgs, loading]);
 
-  async function send(text: string) {
+  async function send(text: string, base?: Msg[]) {
     const t = text.trim();
     if (!t || loading) return;
-    const nextThread = [...thread, t];
-    setThread(nextThread);
-    setMsgs((m) => [...m, { role: "user", text: t }]);
+    const history = [...(base ?? msgs), { role: "user" as const, text: t }];
+    setMsgs(history);
     setInput(""); setLoading(true);
-    const message = nextThread.join(". ").slice(-780);
+    const messages = history.map((m) => ({ role: m.role === "user" ? "user" : "assistant", text: m.role === "user" ? m.text : (m.res?.text ?? "") })).filter((m) => m.text);
     try {
-      const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message }) });
+      const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages }) });
       const res = await r.json();
       setMsgs((m) => [...m, { role: "bot", res }]);
     } catch {
@@ -39,13 +38,13 @@ export default function ChatSheet({ open, onClose, query }: { open: boolean; onC
   useEffect(() => {
     if (open && query && query.nonce !== lastNonce.current) {
       lastNonce.current = query.nonce;
-      setMsgs([]); setThread([]);
-      setTimeout(() => send(query.text), 280);
+      setMsgs([]);
+      setTimeout(() => send(query.text, []), 280);
     }
   }, [open, query]); // eslint-disable-line
 
   const soon = (what: string) => { setToast(`${what} is coming in a later version`); setTimeout(() => setToast(""), 2200); };
-  const reset = () => { setMsgs([]); setThread([]); setInput(""); };
+  const reset = () => { setMsgs([]); setInput(""); };
 
   return (
     <Sheet open={open} onClose={onClose} label="UC AI Assistant" height="min(88%, 780px)">
@@ -65,9 +64,13 @@ export default function ChatSheet({ open, onClose, query }: { open: boolean; onC
 
       <main className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-surface/70 px-4 py-4" style={{ WebkitOverflowScrolling: "touch" }}>
         <div className="anim-rise max-w-[88%] rounded-2xl rounded-tl-sm border border-accent-cyan bg-surface px-4 py-3 text-[14px] leading-5 shadow-sm">
-          Hi! Tell me what needs fixing, cleaning or sorting in your rented home. I will tell you what kind of job it is, who usually handles it, and how to get ready.
-          <div className="mt-1 text-[11px] text-ink-soft">Please do not type phone numbers or addresses.</div>
+          Hi! What help do you need today?
         </div>
+        {msgs.length === 0 && (
+          <div className="anim-rise flex flex-wrap gap-2">
+            {STARTERS.map((q) => <button key={q} type="button" onClick={() => send(q)} className="press min-h-[40px] rounded-full border border-line bg-white px-3 text-[13px] font-medium">{q}</button>)}
+          </div>
+        )}
         {msgs.map((m, i) =>
           m.role === "user" ? (
             <div key={i} className="anim-rise flex justify-end"><div className="max-w-[84%] rounded-2xl rounded-tr-sm bg-ink px-4 py-3 text-[14px] leading-5 text-white shadow-sm">{m.text}</div></div>

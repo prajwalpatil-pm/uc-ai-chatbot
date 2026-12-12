@@ -22,3 +22,10 @@ export const Answer = z.object({
   abstain_reason: z.enum(["low_confidence", "out_of_scope", "missing_info", "policy"]).nullable(),
 });
 export type AnswerT = z.infer<typeof Answer>;
+
+export const Reply = z.object({
+  intent: z.enum(["recommend", "ask", "chat", "decline", "complaint"]),
+  reply: z.string(),
+  service_ids: z.array(z.enum(svcIds as [string, ...string[]])).max(3),
+  options: z.array(z.string()).max(4),
+});

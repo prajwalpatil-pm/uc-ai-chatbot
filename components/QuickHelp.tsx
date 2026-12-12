@@ -1,6 +1,6 @@
 "use client";
 import Icon from "./Icon";
-import { SERVICES } from "./ServiceSheet";
+import { SERVICES } from "../lib/services";
 
 export default function QuickHelp({ ask, back }: { ask: (t: string) => void; back: () => void }) {
   const s = SERVICES.find((x) => x.id === "svc_35");
@@ -30,7 +30,7 @@ export default function QuickHelp({ ask, back }: { ask: (t: string) => void; bac
         </ol>
         <p className="mt-3 text-[12px] text-ink-soft">Address, login and payment screens appear after you log in. They are not visible publicly, so this app does not describe them.</p>
         <div className="mt-4 flex gap-2">
-          <button type="button" onClick={() => ask("Is my small job something Urban Company's quick help covers, like hanging a frame or fixing a loose switch?")} className="press flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-ink text-[14px] font-semibold text-white"><Icon name="sparkle" className="h-4 w-4 text-accent-cyan" fill />Ask UC AI</button>
+          <button type="button" onClick={() => ask("I have a small job like hanging a frame")} className="press flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-ink text-[14px] font-semibold text-white"><Icon name="sparkle" className="h-4 w-4 text-accent-cyan" fill />Ask UC AI</button>
           {s?.url && <a href={s.url} target="_blank" rel="noopener noreferrer" className="press flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white text-[14px] font-semibold">Open on UC<Icon name="external" className="h-4 w-4" /></a>}
         </div>
       </div>

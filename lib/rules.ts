@@ -17,7 +17,7 @@ export function safetyCheck(t: string): string | null {
   if (/(gas).*(smell|leak)|(smell|leak).*(gas)/.test(s))
     return "GAS: Do not switch any light or appliance on or off. Open windows, leave the flat, and call your gas emergency line or building security from outside.";
   if (/(spark|burning smell|burnt smell|short circuit|electric shock|exposed wire)/.test(s))
-    return "ELECTRICAL: Do not touch it. Switch off at the MCB only if you can do so safely, leave the room, and call an emergency electrician or building maintenance. Let your landlord know.";
+    return "ELECTRICAL: Do not touch it. Switch off at the MCB only if you can do so safely, leave the room, and call an emergency electrician or building maintenance. Let the building owner or manager know.";
   if (/(water|seep|leak).*(switchboard|socket|wiring|mcb)|(switchboard|socket|wiring|mcb).*(water|seep|leak)/.test(s))
     return "WATER NEAR ELECTRICS: Do not touch the switchboard. Switch off the mains only if you can reach it without standing in water. Call building maintenance or an electrician.";
   return null;
@@ -41,8 +41,7 @@ export function validateOutput(json: any): string[] {
   if (OFFER.test(blob)) issues.push("offer_wording");
   if (PRICE.test(blob)) issues.push("price");
   if (PRESSURE.test(blob)) issues.push("pressure");
-  if (json.next_needs?.length > 3) issues.push("too_many_next_needs");
-  return issues;
+    return issues;
 }
 
 export const findEntry = (id: string) => (taxonomy as any[]).find((t) => t.id === id);

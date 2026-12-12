@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 import Icon from "./Icon";
-import { SERVICES, Svc } from "./ServiceSheet";
+import { SERVICES, svcUrl } from "../lib/services";
 import { short, glyphFor, tint, TABS, PROBLEMS } from "../lib/ui";
 
-export default function Services({ ask, openSvc, initialTab }: { ask: (t: string) => void; openSvc: (s: Svc) => void; initialTab?: string }) {
+export default function Services({ ask, initialTab }: { ask: (t: string) => void; initialTab?: string }) {
   const [tab, setTab] = useState<string>(initialTab ?? "repairs");
   const [q, setQ] = useState("");
   const t = TABS.find((x) => x.id === tab) ?? TABS[0];
@@ -25,10 +25,10 @@ export default function Services({ ask, openSvc, initialTab }: { ask: (t: string
       <div key={t.id + q} className="anim-tab px-4">
         <div className="mt-5 grid grid-cols-3 gap-x-2 gap-y-4">
           {list.map((s) => (
-            <button key={s.id} type="button" onClick={() => openSvc(s)} className="press flex flex-col items-center gap-1.5">
+            <a key={s.id} href={svcUrl(s)} target="_blank" rel="noopener noreferrer" className="press flex flex-col items-center gap-1.5">
               <span className="flex aspect-square w-full items-center justify-center rounded-2xl bg-tile"><span className={`flex h-12 w-12 items-center justify-center rounded-xl ${tint(s.name)}`}><Icon name={glyphFor(s.name)} className="h-6 w-6" /></span></span>
               <span className="text-center text-[12px] font-semibold leading-4">{short(s.name)}</span>
-            </button>
+            </a>
           ))}
           {list.length === 0 && <p className="col-span-3 py-6 text-center text-[13px] text-ink-soft">No match here. Try asking UC AI instead.</p>}
         </div>

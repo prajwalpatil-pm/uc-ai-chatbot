@@ -5,7 +5,6 @@ import Services from "../components/Services";
 import QuickHelp from "../components/QuickHelp";
 import Native from "../components/Native";
 import ChatSheet from "../components/ChatSheet";
-import ServiceSheet, { Svc } from "../components/ServiceSheet";
 import Icon from "../components/Icon";
 import Mascot from "../components/Mascot";
 
@@ -15,10 +14,9 @@ export default function Page() {
   const [screen, setScreen] = useState<Screen>("home");
   const [hub, setHub] = useState("repairs");
   const [open, setOpen] = useState(false);
-  const [svc, setSvc] = useState<Svc | null>(null);
   const [query, setQuery] = useState<{ text: string; nonce: number } | null>(null);
 
-  const ask = (text: string) => { setSvc(null); setQuery(text ? { text, nonce: Date.now() } : null); setOpen(true); };
+  const ask = (text: string) => { setQuery(text ? { text, nonce: Date.now() } : null); setOpen(true); };
   const go = (to: string, tab?: string) => { if (tab) setHub(tab); setScreen(to as Screen); };
 
   useEffect(() => {
@@ -37,10 +35,10 @@ export default function Page() {
   return (
     <div className="mx-auto flex h-dvh max-w-[430px] flex-col bg-surface shadow-xl">
       <div key={screen + (screen === "services" ? hub : "")} className="anim-tab min-h-0 flex-1 overflow-y-auto" style={{ WebkitOverflowScrolling: "touch" }}>
-        {screen === "home" && <Home ask={ask} go={go} openSvc={setSvc} />}
+        {screen === "home" && <Home ask={ask} go={go} />}
         {screen === "quick" && <QuickHelp ask={ask} back={() => setScreen("home")} />}
-        {screen === "services" && <Services ask={ask} openSvc={setSvc} initialTab={hub} />}
-        {screen === "native" && <Native ask={ask} openSvc={setSvc} />}
+        {screen === "services" && <Services ask={ask} initialTab={hub} />}
+        {screen === "native" && <Native ask={ask} />}
       </div>
       <nav className="relative border-t border-line bg-white" style={{ paddingBottom: "max(6px, env(safe-area-inset-bottom))" }} aria-label="Main">
         <div className="grid grid-cols-5 items-end">
@@ -56,7 +54,6 @@ export default function Page() {
           {item("native", "Native", "devices")}
         </div>
       </nav>
-      <ServiceSheet svc={svc} onClose={() => setSvc(null)} ask={ask} />
       <ChatSheet open={open} onClose={() => setOpen(false)} query={query} />
     </div>
   );

@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Icon from "./Icon";
 import Mascot from "./Mascot";
-import { SERVICES, Svc } from "./ServiceSheet";
+import { SERVICES, svcUrl } from "../lib/services";
 import { short, catShort, glyphFor, tint } from "../lib/ui";
 
 const GRID: { label: string; g: string; to: string; tab?: string }[] = [
@@ -17,12 +17,12 @@ const GRID: { label: string; g: string; to: string; tab?: string }[] = [
 ];
 const CHIPS = ["AC not cooling?", "Tap dripping?", "Damp wall?", "Geyser not heating?", "Cockroaches?"];
 const SLIDES = [
-  { t: "Just moved in?", s: "See what a rented home usually needs in the first months.", q: "I moved into a rented flat last week. What usually comes up in the first couple of months?", c: "from-sky-deep to-[#0b5d6b]" },
-  { t: "Not sure who should fix it?", s: "Landlord, society or you? Get a hedged answer in seconds.", q: "Water is dripping from my bathroom ceiling", c: "from-[#18181b] to-sky-deep" },
-  { t: "Something unsafe?", s: "Gas smell or sparking? Get the safety steps first.", q: "There is a smell of gas in my kitchen", c: "from-[#7c2d12] to-[#18181b]" },
+  { t: "What help do you need?", s: "Tell UC AI in a few words and get the right service.", q: "", c: "from-sky-deep to-[#0b5d6b]" },
+  { t: "Find the right service", s: "Repairs, cleaning, painting, salon and more.", q: "", c: "from-[#18181b] to-sky-deep" },
+  { t: "Know how to book", s: "Get the booking steps for the service you pick.", q: "", c: "from-[#0b5d6b] to-eta-emerald" },
 ];
 
-export default function Home({ ask, go, openSvc }: { ask: (t: string) => void; go: (to: string, tab?: string) => void; openSvc: (s: Svc) => void }) {
+export default function Home({ ask, go }: { ask: (t: string) => void; go: (to: string, tab?: string) => void }) {
   const [q, setQ] = useState("");
   const [slide, setSlide] = useState(0);
   const sc = useRef<HTMLDivElement>(null);
@@ -36,7 +36,7 @@ export default function Home({ ask, go, openSvc }: { ask: (t: string) => void; g
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-[26px] font-extrabold leading-none tracking-[-0.04em] text-ink">UC</span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-eta-mint px-2 py-1 text-[11px] font-semibold text-eta-emerald"><Icon name="pin" className="h-3 w-3" />Your rented home</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-eta-mint px-2 py-1 text-[11px] font-semibold text-eta-emerald"><Icon name="pin" className="h-3 w-3" />Your home</span>
           </div>
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-[13px] font-bold">P</span>
         </div>
@@ -49,7 +49,7 @@ export default function Home({ ask, go, openSvc }: { ask: (t: string) => void; g
           <div className="anim-rise mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-md">
             <button type="button" onClick={() => ask(q.trim())} className="press flex min-h-[48px] w-full items-center gap-3 border-b border-line px-4 text-left text-[14px]"><Icon name="sparkle" className="h-4 w-4 text-accent-amber" fill /><span>Ask UC AI: <b>{q.trim()}</b></span></button>
             {hits.map((s) => (
-              <button key={s.id} type="button" onClick={() => openSvc(s)} className="press flex min-h-[48px] w-full items-center gap-3 border-b border-line px-4 text-left text-[14px] last:border-0"><span className={`flex h-8 w-8 items-center justify-center rounded-lg ${tint(s.name)}`}><Icon name={glyphFor(s.name)} className="h-4 w-4" /></span><span className="min-w-0 flex-1 truncate">{short(s.name)}</span><span className="text-[11px] text-ink-soft">{catShort(s.category)}</span></button>
+              <a key={s.id} href={svcUrl(s)} target="_blank" rel="noopener noreferrer" className="press flex min-h-[48px] w-full items-center gap-3 border-b border-line px-4 text-left text-[14px] last:border-0"><span className={`flex h-8 w-8 items-center justify-center rounded-lg ${tint(s.name)}`}><Icon name={glyphFor(s.name)} className="h-4 w-4" /></span><span className="min-w-0 flex-1 truncate">{short(s.name)}</span><span className="text-[11px] text-ink-soft">{catShort(s.category)}</span></a>
             ))}
           </div>
         )}
@@ -81,20 +81,20 @@ export default function Home({ ask, go, openSvc }: { ask: (t: string) => void; g
         </div>
 
         <h2 className="mb-3 mt-7 text-[18px] font-bold tracking-[-0.02em]">In the spotlight</h2>
-        <button type="button" onClick={() => ask("Water is seeping out of the wall near the switchboard")} className="press flex w-full items-center gap-4 rounded-3xl border border-line bg-white p-4 text-left shadow-sm">
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-eta-mint text-eta-emerald"><Icon name="info" className="h-8 w-8" /></span>
-          <span className="min-w-0 flex-1"><b className="block text-[15px]">Who fixes what in a rented home?</b><span className="mt-0.5 block text-[13px] leading-[18px] text-ink-soft">Landlord, society or you. Describe the problem and get a careful answer.</span></span>
+        <button type="button" onClick={() => ask("")} className="press flex w-full items-center gap-4 rounded-3xl border border-line bg-white p-4 text-left shadow-sm">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-accent-sky"><Mascot className="h-14 w-14" /></span>
+          <span className="min-w-0 flex-1"><b className="block text-[15px]">Not sure which service you need?</b><span className="mt-0.5 block text-[13px] leading-[18px] text-ink-soft">Tell UC AI what is going on. It finds the service and shows how to book it.</span></span>
           <Icon name="chevron" className="h-4 w-4 -rotate-90 text-ink-soft" />
         </button>
 
         <div className="mb-3 mt-7 flex items-center justify-between"><h2 className="text-[18px] font-bold tracking-[-0.02em]">Smart devices</h2><button type="button" onClick={() => go("native")} className="press min-h-[36px] text-[13px] font-semibold text-sky-deep">Explore all</button></div>
         <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
           {native.map((s) => (
-            <button key={s.id} type="button" onClick={() => openSvc(s)} className="press w-[150px] shrink-0 rounded-2xl border border-line bg-white p-3 text-left">
+            <a key={s.id} href={svcUrl(s)} target="_blank" rel="noopener noreferrer" className="press block w-[150px] shrink-0 rounded-2xl border border-line bg-white p-3 text-left">
               <span className={`flex h-24 items-center justify-center rounded-xl ${tint(s.name)}`}><Icon name={glyphFor(s.name)} className="h-10 w-10" /></span>
               <b className="mt-2 block text-[13px] leading-4">{short(s.name)}</b>
               <span className="text-[11px] text-ink-soft">Native by Urban Company</span>
-            </button>
+            </a>
           ))}
         </div>
 
