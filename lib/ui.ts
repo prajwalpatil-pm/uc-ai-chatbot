@@ -1,4 +1,4 @@
-export const short = (n: string) => n.split("/")[0].replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+-\s+/g, " ").trim();
+export const short = (n: string) => /^Kitchen\/Bathroom pest/i.test(n) ? "Pest control" : n.split("/")[0].replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+-\s+/g, " ").trim();
 export const catShort = (c: string) => c.replace(/\(.*\)/, "").replace(/essentials.*/i, "Cleaning").replace(/Rooms\/walls Painting/i, "Painting & waterproofing").trim();
 export const glyphFor = (name: string): string => {
   const n = name.toLowerCase();

@@ -5,7 +5,7 @@ function Bubble({ children }: { children: React.ReactNode }) {
   return <div className="anim-rise max-w-[92%] rounded-2xl rounded-tl-sm border border-accent-cyan bg-white px-4 py-3 text-[14px] leading-5 shadow-sm">{children}</div>;
 }
 
-function Guide({ guide }: { guide: any }) {
+function Guide({ guide, onQuick }: { guide: any; onQuick: (t: string) => void }) {
   return (
     <div className="anim-rise flex max-w-[95%] flex-col gap-2">
       {guide.services.map((s: any) => (
@@ -34,6 +34,19 @@ function Guide({ guide }: { guide: any }) {
           )}
         </article>
       ))}
+      {guide.related?.length > 0 && (
+        <div className="rounded-2xl border border-line bg-white p-3 shadow-sm">
+          <div className="text-[11px] font-bold uppercase tracking-wide text-sky-deep">You may also need</div>
+          <div className="mt-2 space-y-2">
+            {guide.related.map((r: any) => (
+              <button key={r.id} type="button" onClick={() => onQuick(`Tell me about ${r.name}`)} className="press flex min-h-[48px] w-full items-center gap-3 rounded-xl bg-tile px-3 py-2 text-left">
+                <span className="min-w-0 flex-1"><b className="block text-[13px] leading-4">{r.name}</b><span className="block text-[12px] leading-4 text-ink-soft">{r.why}</span></span>
+                <Icon name="chevron" className="h-4 w-4 -rotate-90 text-ink-soft" />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {guide.gateNote && <p className="px-1 text-[11.5px] leading-4 text-ink-soft">{guide.gateNote}</p>}
     </div>
   );
@@ -60,7 +73,7 @@ export default function BotCards({ res, onQuick }: { res: any; onQuick: (t: stri
             {res.options.map((q: string) => <button key={q} type="button" onClick={() => onQuick(q)} className="press min-h-[40px] rounded-full border border-line bg-white px-3 text-[13px] font-medium">{q}</button>)}
           </div>
         )}
-        {res.guide && <Guide guide={res.guide} />}
+        {res.guide && <Guide guide={res.guide} onQuick={onQuick} />}
       </>
     );
 

@@ -2,6 +2,7 @@ import { generateText, Output } from "ai";
 import { NextResponse } from "next/server";
 import { Reply } from "../../../lib/schema";
 import { redact, safetyCheck, injectionCheck, validateOutput, findService, policies } from "../../../lib/rules";
+import { relatedFor } from "../../../lib/related";
 import { SYSTEM } from "../../../lib/prompt";
 import { main, fallback } from "../../../lib/models";
 
@@ -74,6 +75,7 @@ export async function POST(req: Request) {
     guide: services.length
       ? {
           showSteps: out.intent === "steps",
+          related: relatedFor(services.map((x: any) => x.id)),
           services: services.map((x: any) => ({ id: x.id, name: x.name, category: x.category, covers: (x.covers?.length ? x.covers : [x.description].filter(Boolean)).slice(0, 5), note: x.note, steps: out.intent === "steps" ? (x.verified_steps ?? []).slice(0, 6) : [] })),
           gateNote: out.intent !== "steps" ? null : "After these, Urban Company asks you to log in and enter your address and payment. Those screens are not public, so UC AI cannot describe them.",
         }
