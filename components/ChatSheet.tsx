@@ -4,16 +4,18 @@ import Icon from "./Icon";
 import Mascot from "./Mascot";
 import Sheet from "./Sheet";
 import BotCards from "./BotCards";
+import { useReminders } from "../lib/reminders";
 import { getLast, setLast, clearLast, Last } from "../lib/last";
 
 type Msg = { role: "user" | "bot"; text?: string; res?: any };
 const STARTERS = ["Just moved in?", "AC not cooling", "Plumber needed", "Home cleaning", "Salon at home"];
 
-export default function ChatSheet({ open, onClose, query }: { open: boolean; onClose: () => void; query: { text: string; nonce: number } | null }) {
+export default function ChatSheet({ open, onClose, query, onBell }: { open: boolean; onClose: () => void; onBell: () => void; query: { text: string; nonce: number } | null }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState("");
+  const rem = useReminders();
   const [last, setLastState] = useState<Last | null>(null);
   useEffect(() => { if (open) setLastState(getLast()); }, [open, msgs.length]);
   const endRef = useRef<HTMLDivElement>(null);
@@ -61,6 +63,7 @@ export default function ChatSheet({ open, onClose, query }: { open: boolean; onC
           </div>
         </div>
         <div className="flex items-center gap-1.5">
+          <button type="button" onClick={onBell} aria-label={`My reminders, ${rem.length}`} className="press relative flex h-10 w-10 items-center justify-center rounded-full border border-line"><Icon name="bell" className="h-4 w-4" />{rem.length > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-ink px-1 text-[9px] font-bold text-white">{rem.length}</span>}</button>
           <button type="button" onClick={reset} aria-label="Start a new chat" className="press flex h-10 w-10 items-center justify-center rounded-full border border-line"><Icon name="refresh" className="h-4 w-4" /></button>
           <button type="button" onClick={onClose} aria-label="Close UC AI Assistant" className="press flex h-10 w-10 items-center justify-center rounded-full border border-line"><Icon name="close" className="h-4 w-4" /></button>
         </div>

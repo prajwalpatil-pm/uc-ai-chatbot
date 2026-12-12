@@ -5,6 +5,7 @@ import Services from "../components/Services";
 import QuickHelp from "../components/QuickHelp";
 import Native from "../components/Native";
 import ChatSheet from "../components/ChatSheet";
+import RemindersSheet from "../components/RemindersSheet";
 import Icon from "../components/Icon";
 import Mascot from "../components/Mascot";
 
@@ -14,6 +15,7 @@ export default function Page() {
   const [screen, setScreen] = useState<Screen>("home");
   const [hub, setHub] = useState("repairs");
   const [open, setOpen] = useState(false);
+  const [remOpen, setRemOpen] = useState(false);
   const [query, setQuery] = useState<{ text: string; nonce: number } | null>(null);
 
   const ask = (text: string) => { setQuery(text ? { text, nonce: Date.now() } : null); setOpen(true); };
@@ -23,6 +25,7 @@ export default function Page() {
     const p = new URLSearchParams(window.location.search);
     const s = p.get("screen"); if (s === "quick" || s === "services" || s === "native") setScreen(s);
     const tab = p.get("tab"); if (tab) setHub(tab);
+    if (p.get("rem")) setRemOpen(true);
     const q = p.get("q"); if (q) ask(q.slice(0, 300));
   }, []);
 
@@ -35,7 +38,7 @@ export default function Page() {
   return (
     <div className="mx-auto flex h-dvh max-w-[430px] flex-col bg-surface shadow-xl">
       <div key={screen + (screen === "services" ? hub : "")} className="anim-tab min-h-0 flex-1 overflow-y-auto" style={{ WebkitOverflowScrolling: "touch" }}>
-        {screen === "home" && <Home ask={ask} go={go} />}
+        {screen === "home" && <Home ask={ask} go={go} onBell={() => setRemOpen(true)} />}
         {screen === "quick" && <QuickHelp ask={ask} back={() => setScreen("home")} />}
         {screen === "services" && <Services ask={ask} initialTab={hub} />}
         {screen === "native" && <Native ask={ask} />}
@@ -54,7 +57,8 @@ export default function Page() {
           {item("native", "Native", "devices")}
         </div>
       </nav>
-      <ChatSheet open={open} onClose={() => setOpen(false)} query={query} />
+      <ChatSheet open={open} onClose={() => setOpen(false)} query={query} onBell={() => setRemOpen(true)} />
+      <RemindersSheet open={remOpen} onClose={() => setRemOpen(false)} />
     </div>
   );
 }

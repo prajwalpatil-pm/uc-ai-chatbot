@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { getLast, clearLast, Last } from "../lib/last";
+import { useReminders } from "../lib/reminders";
 import Icon from "./Icon";
 import Mascot from "./Mascot";
 import { SERVICES, svcUrl } from "../lib/services";
@@ -23,10 +24,11 @@ const SLIDES = [
   { t: "Know how to book", s: "Get the booking steps for the service you pick.", q: "", c: "from-[#0b5d6b] to-eta-emerald" },
 ];
 
-export default function Home({ ask, go }: { ask: (t: string) => void; go: (to: string, tab?: string) => void }) {
+export default function Home({ ask, go, onBell }: { ask: (t: string) => void; go: (to: string, tab?: string) => void; onBell: () => void }) {
   const [q, setQ] = useState("");
   const [slide, setSlide] = useState(0);
   const [last, setLast] = useState<Last | null>(null);
+  const rem = useReminders();
   useEffect(() => setLast(getLast()), []);
   const sc = useRef<HTMLDivElement>(null);
   const term = q.trim().toLowerCase();
@@ -41,7 +43,10 @@ export default function Home({ ask, go }: { ask: (t: string) => void; go: (to: s
             <span className="text-[26px] font-extrabold leading-none tracking-[-0.04em] text-ink">UC</span>
             <span className="inline-flex items-center gap-1 rounded-full bg-eta-mint px-2 py-1 text-[11px] font-semibold text-eta-emerald"><Icon name="pin" className="h-3 w-3" />Your home</span>
           </div>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-[13px] font-bold">P</span>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={onBell} aria-label={`My reminders, ${rem.length}`} className="press relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white"><Icon name="bell" className="h-5 w-5" />{rem.length > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ink px-1 text-[10px] font-bold text-white">{rem.length}</span>}</button>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-[13px] font-bold">P</span>
+          </div>
         </div>
         <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) ask(q.trim()); }} className="relative flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-4 pr-1.5 shadow-sm focus-within:border-accent-cyan">
           <Icon name="search" className="h-4 w-4 shrink-0 text-ink-soft" />

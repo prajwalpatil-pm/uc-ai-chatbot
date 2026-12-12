@@ -2,11 +2,12 @@
 import { useState } from "react";
 import Icon from "./Icon";
 import { downloadIcs } from "../lib/ics";
+import { addReminder } from "../lib/reminders";
 
 function RemindBtn({ name, day, why, compact = false }: { name: string; day: number; why: string; compact?: boolean }) {
   const [done, setDone] = useState(false);
   return (
-    <button type="button" onClick={() => { downloadIcs(`Check: ${name}`, `Reminder you set in UC AI: ${why}. Open UC AI to see what ${name} covers.`, day); setDone(true); }} className={`press inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-line bg-white px-3 text-[12.5px] font-semibold ${done ? "text-eta-emerald" : "text-ink"}`}>
+    <button type="button" onClick={() => { addReminder(name, why, day); downloadIcs(`Check: ${name}`, `Reminder you set in UC AI: ${why}. Open UC AI to see what ${name} covers.`, day); setDone(true); }} className={`press inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-line bg-white px-3 text-[12.5px] font-semibold ${done ? "text-eta-emerald" : "text-ink"}`}>
       <Icon name={done ? "check" : "bell"} className="h-4 w-4" />{done ? "Added to calendar" : compact ? `Remind me, day ${day}` : `Add reminder for day ${day}`}
     </button>
   );
