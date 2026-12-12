@@ -1,51 +1,105 @@
 "use client";
+import { useRef, useState } from "react";
 import Icon from "./Icon";
-import uc from "../lib/ucServices.json";
+import Mascot from "./Mascot";
+import { SERVICES, Svc } from "./ServiceSheet";
+import { short, catShort, glyphFor, tint } from "../lib/ui";
 
-const CHIPS = ["My tap keeps dripping", "AC is not cooling", "Damp patch on my wall", "Cockroaches in the kitchen", "Geyser is not heating", "A switch is loose"];
+const GRID: { label: string; g: string; to: string; tab?: string }[] = [
+  { label: "Quick help", g: "bolt", to: "quick" },
+  { label: "Women's salon", g: "scissors", to: "services", tab: "beauty" },
+  { label: "Men's grooming", g: "scissors", to: "services", tab: "beauty" },
+  { label: "Deep cleaning", g: "broom", to: "services", tab: "clean" },
+  { label: "AC & appliances", g: "ac", to: "services", tab: "repairs" },
+  { label: "Electrician & plumber", g: "bulb", to: "services", tab: "repairs" },
+  { label: "Painting & decor", g: "roller", to: "services", tab: "repairs" },
+  { label: "Pest control", g: "bug", to: "services", tab: "clean" },
+];
+const CHIPS = ["AC not cooling?", "Tap dripping?", "Damp wall?", "Geyser not heating?", "Cockroaches?"];
+const SLIDES = [
+  { t: "Just moved in?", s: "See what a rented home usually needs in the first months.", q: "I moved into a rented flat last week. What usually comes up in the first couple of months?", c: "from-sky-deep to-[#0b5d6b]" },
+  { t: "Not sure who should fix it?", s: "Landlord, society or you? Get a hedged answer in seconds.", q: "Water is dripping from my bathroom ceiling", c: "from-[#18181b] to-sky-deep" },
+  { t: "Something unsafe?", s: "Gas smell or sparking? Get the safety steps first.", q: "There is a smell of gas in my kitchen", c: "from-[#7c2d12] to-[#18181b]" },
+];
 
-export default function Home({ ask, goServices }: { ask: (t: string) => void; goServices: () => void }) {
-  const cats = Array.from(new Set((uc.services as any[]).map((s) => s.category)));
+export default function Home({ ask, go, openSvc }: { ask: (t: string) => void; go: (to: string, tab?: string) => void; openSvc: (s: Svc) => void }) {
+  const [q, setQ] = useState("");
+  const [slide, setSlide] = useState(0);
+  const sc = useRef<HTMLDivElement>(null);
+  const term = q.trim().toLowerCase();
+  const hits = term.length > 1 ? SERVICES.filter((s) => (s.name + " " + s.category + " " + (s.covers ?? "")).toLowerCase().includes(term)).slice(0, 5) : [];
+  const native = SERVICES.filter((s) => ["svc_32", "svc_33", "svc_34"].includes(s.id));
+
   return (
-    <div className="px-4 pb-6 pt-5">
-      <div className="mb-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-accent-cyan"><Icon name="sparkle" className="h-4 w-4" fill /></div>
-          <span className="text-[18px] font-bold tracking-tight">SortIt</span>
+    <div className="pb-6">
+      <div className="bg-gradient-to-b from-accent-sky/70 to-surface px-4 pb-3 pt-4" style={{ paddingTop: "max(16px, env(safe-area-inset-top))" }}>
+        <div className="mb-3 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="text-[26px] font-extrabold leading-none tracking-[-0.04em] text-ink">UC</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-eta-mint px-2 py-1 text-[11px] font-semibold text-eta-emerald"><Icon name="pin" className="h-3 w-3" />Your rented home</span>
+          </div>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-[13px] font-bold">P</span>
         </div>
-        <span className="rounded-full bg-eta-mint px-2.5 py-1 text-[11px] font-semibold text-eta-emerald">For renters</span>
+        <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) ask(q.trim()); }} className="relative flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-4 pr-1.5 shadow-sm focus-within:border-accent-cyan">
+          <Icon name="search" className="h-4 w-4 shrink-0 text-ink-soft" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search a service or ask UC AI" placeholder="Ask UC AI or search a service..." className="min-h-[40px] w-full min-w-0 border-0 bg-transparent p-0 outline-none placeholder:text-ink-soft" enterKeyHint="search" autoComplete="off" />
+          <button type="submit" aria-label="Ask UC AI" className="press flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-accent-cyan"><Icon name="sparkle" className="h-5 w-5" fill /></button>
+        </form>
+        {term.length > 1 && (
+          <div className="anim-rise mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-md">
+            <button type="button" onClick={() => ask(q.trim())} className="press flex min-h-[48px] w-full items-center gap-3 border-b border-line px-4 text-left text-[14px]"><Icon name="sparkle" className="h-4 w-4 text-accent-amber" fill /><span>Ask UC AI: <b>{q.trim()}</b></span></button>
+            {hits.map((s) => (
+              <button key={s.id} type="button" onClick={() => openSvc(s)} className="press flex min-h-[48px] w-full items-center gap-3 border-b border-line px-4 text-left text-[14px] last:border-0"><span className={`flex h-8 w-8 items-center justify-center rounded-lg ${tint(s.name)}`}><Icon name={glyphFor(s.name)} className="h-4 w-4" /></span><span className="min-w-0 flex-1 truncate">{short(s.name)}</span><span className="text-[11px] text-ink-soft">{catShort(s.category)}</span></button>
+            ))}
+          </div>
+        )}
+        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+          {CHIPS.map((c) => <button key={c} type="button" onClick={() => ask(c.replace("?", ""))} className="press min-h-[36px] shrink-0 rounded-full border border-line bg-white px-3 text-[13px] font-semibold">{c}</button>)}
+        </div>
       </div>
 
-      <section className="anim-rise relative overflow-hidden rounded-3xl bg-ink p-5 text-white">
-        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent-cyan/20 blur-2xl" />
-        <p className="text-[12px] font-semibold uppercase tracking-wide text-accent-cyan">New home, new problems</p>
-        <h1 className="mt-1 text-[24px] font-bold leading-[30px] tracking-tight">Not sure what is wrong, or who should fix it?</h1>
-        <p className="mt-2 text-[14px] leading-5 text-white/75">Describe it in your own words. SortIt tells you what kind of job it is, who usually handles it, and how to get ready.</p>
-        <button type="button" onClick={() => ask("")} className="press mt-4 flex min-h-[48px] items-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold text-ink shadow-[0_4px_14px_rgba(56,189,248,0.35)]">
-          <Icon name="sparkle" className="h-4 w-4 text-accent-amber" fill /> Describe the problem
+      <div className="px-4">
+        <div ref={sc} onScroll={(e) => { const el = e.currentTarget; setSlide(Math.round(el.scrollLeft / (el.clientWidth * 0.9))); }} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 [scrollbar-width:none]">
+          {SLIDES.map((s) => (
+            <button key={s.t} type="button" onClick={() => ask(s.q)} className={`press relative flex min-h-[140px] w-[90%] shrink-0 snap-center flex-col justify-end overflow-hidden rounded-3xl bg-gradient-to-br ${s.c} p-5 text-left text-white`}>
+              <span className="absolute right-3 top-3 opacity-90"><Mascot className="h-16 w-16" /></span>
+              <span className="max-w-[70%] text-[20px] font-bold leading-6 tracking-[-0.02em]">{s.t}</span>
+              <span className="mt-1 max-w-[80%] text-[13px] leading-[18px] text-white/80">{s.s}</span>
+              <span className="mt-3 inline-flex items-center gap-1.5 self-start rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-ink">Ask UC AI<Icon name="sparkle" className="h-3.5 w-3.5 text-accent-amber" fill /></span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-2 flex justify-center gap-1.5" aria-hidden="true">{SLIDES.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all duration-200 ${i === slide ? "w-5 bg-ink" : "w-1.5 bg-line"}`} />)}</div>
+
+        <div className="mt-5 grid grid-cols-4 gap-x-2 gap-y-4">
+          {GRID.map((t) => (
+            <button key={t.label} type="button" onClick={() => go(t.to, t.tab)} className="press flex flex-col items-center gap-1.5">
+              <span className="flex aspect-square w-full items-center justify-center rounded-2xl bg-tile"><span className={`flex h-10 w-10 items-center justify-center rounded-xl ${tint(t.label)}`}><Icon name={t.g} className="h-5 w-5" /></span></span>
+              <span className="text-center text-[11.5px] font-semibold leading-[14px]">{t.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <h2 className="mb-3 mt-7 text-[18px] font-bold tracking-[-0.02em]">In the spotlight</h2>
+        <button type="button" onClick={() => ask("Water is seeping out of the wall near the switchboard")} className="press flex w-full items-center gap-4 rounded-3xl border border-line bg-white p-4 text-left shadow-sm">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-eta-mint text-eta-emerald"><Icon name="info" className="h-8 w-8" /></span>
+          <span className="min-w-0 flex-1"><b className="block text-[15px]">Who fixes what in a rented home?</b><span className="mt-0.5 block text-[13px] leading-[18px] text-ink-soft">Landlord, society or you. Describe the problem and get a careful answer.</span></span>
+          <Icon name="chevron" className="h-4 w-4 -rotate-90 text-ink-soft" />
         </button>
-      </section>
 
-      <h2 className="mb-2 mt-6 text-[16px] font-semibold">Try one of these</h2>
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-        {CHIPS.map((c, i) => (
-          <button key={c} type="button" onClick={() => ask(c)} style={{ animationDelay: `${i * 40}ms` }} className="anim-rise press min-h-[44px] shrink-0 rounded-full border border-line bg-white px-4 text-[13px] font-medium shadow-sm">{c}</button>
-        ))}
+        <div className="mb-3 mt-7 flex items-center justify-between"><h2 className="text-[18px] font-bold tracking-[-0.02em]">Smart devices</h2><button type="button" onClick={() => go("native")} className="press min-h-[36px] text-[13px] font-semibold text-sky-deep">Explore all</button></div>
+        <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+          {native.map((s) => (
+            <button key={s.id} type="button" onClick={() => openSvc(s)} className="press w-[150px] shrink-0 rounded-2xl border border-line bg-white p-3 text-left">
+              <span className={`flex h-24 items-center justify-center rounded-xl ${tint(s.name)}`}><Icon name={glyphFor(s.name)} className="h-10 w-10" /></span>
+              <b className="mt-2 block text-[13px] leading-4">{short(s.name)}</b>
+              <span className="text-[11px] text-ink-soft">Native by Urban Company</span>
+            </button>
+          ))}
+        </div>
+
+        <p className="mt-7 text-center text-[11px] leading-4 text-ink-soft">Concept prototype, not an official Urban Company app. It never books, never messages anyone, and never shows prices or offers.</p>
       </div>
-
-      <button type="button" onClick={() => ask("I just moved into a rented flat. What usually comes up in the first couple of months?")} className="press anim-rise mt-5 flex w-full items-center gap-3 rounded-2xl border border-line bg-white p-4 text-left shadow-sm">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-sky text-sky-deep"><Icon name="home" className="h-5 w-5" /></div>
-        <div className="min-w-0 flex-1"><div className="text-[14px] font-semibold">Just moved in?</div><div className="text-[12px] text-ink-soft">See what a rented home usually needs, and why.</div></div>
-        <Icon name="chevron" className="h-4 w-4 -rotate-90 text-ink-soft" />
-      </button>
-
-      <div className="mb-2 mt-6 flex items-center justify-between"><h2 className="text-[16px] font-semibold">What Urban Company covers</h2><button type="button" onClick={goServices} className="press min-h-[40px] px-1 text-[13px] font-semibold text-sky-deep">See all</button></div>
-      <div className="grid grid-cols-2 gap-2">
-        {cats.slice(0, 6).map((c) => (
-          <button key={c} type="button" onClick={goServices} className="press rounded-2xl bg-tile p-3 text-left text-[13px] font-semibold leading-snug">{c.replace(/\(.*\)/, "").trim()}</button>
-        ))}
-      </div>
-      <p className="mt-6 text-center text-[11px] leading-4 text-ink-soft">SortIt is an independent prototype and is not affiliated with Urban Company. It never books, never messages anyone, and never shows prices or offers.</p>
     </div>
   );
 }

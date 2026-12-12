@@ -5,7 +5,7 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
-  title: "SortIt: sort out a home problem in your rented home",
+  title: "UC: home services guide",
   description: "An independent helper that tells you what kind of job a home problem is, who usually handles it, and how to prepare. Not affiliated with Urban Company.",
 };
 

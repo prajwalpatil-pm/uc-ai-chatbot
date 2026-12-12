@@ -26,7 +26,7 @@ async function ask(model: any, text: string) {
 export async function POST(req: Request) {
   const { message } = await req.json();
   if (process.env.KILL_SWITCH === "on")
-    return NextResponse.json({ kind: "static", text: "SortIt is paused right now. Please try again later." });
+    return NextResponse.json({ kind: "static", text: "UC AI is paused right now. Please try again later." });
 
   const clean = redact(String(message ?? "").slice(0, 800));
 
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
   }
 
   if (!answer && errors.length)
-    return NextResponse.json({ kind: "error", text: "SortIt could not answer right now. Please try again in a moment.", errors });
+    return NextResponse.json({ kind: "error", text: "UC AI could not answer right now. Please try again in a moment.", errors });
 
   if (answer?.intent === "out_of_scope")
     return NextResponse.json({ kind: "scope", text: "I can only help with home problems in a rented home and what usually comes up next. Tell me what you are seeing at home and I will help you sort it.", used, firstPassValid, redacted: clean.found });
@@ -99,7 +99,7 @@ export async function POST(req: Request) {
       ? {
           mode,
           services: services.map((x: any) => ({ id: x.id, name: x.name, category: x.category, url: x.url, note: x.note, steps: x.verified_steps })),
-          gateNote: "The last screens (address, login and payment) appear after you log in. They are not visible publicly, so SortIt cannot describe them.",
+          gateNote: "The last screens (address, login and payment) appear after you log in. They are not visible publicly, so UC AI cannot describe them.",
           help: policies?.reach_support ?? "Use the Help Center in the Urban Company app or website to reschedule, cancel or reach support.",
         }
       : null,

@@ -99,7 +99,7 @@ export default function BotCards({ res, onQuick }: { res: any; onQuick: (t: stri
     return (
       <div className="flex max-w-[95%] flex-col gap-2">
         <div className="anim-rise rounded-2xl rounded-tl-sm border border-accent-cyan bg-white p-4 shadow-sm">
-          <div className="flex items-center gap-1.5 text-sky-deep"><Icon name="sparkle" className="h-4 w-4 text-accent-amber" fill /><b className="text-[12px]">SortIt diagnosis</b></div>
+          <div className="flex items-center gap-1.5 text-sky-deep"><Icon name="sparkle" className="h-4 w-4 text-accent-amber" fill /><b className="text-[12px]">UC AI diagnosis</b></div>
           <h2 className="mt-1 text-[17px] font-bold leading-snug">{res.job_name ?? label(a.job_type)}</h2>
           <div className="mt-2 flex flex-wrap gap-1.5">
             <span className="rounded-full bg-eta-mint px-2.5 py-0.5 text-[11px] font-semibold text-eta-emerald">Urgency: {label(a.urgency)}</span>
