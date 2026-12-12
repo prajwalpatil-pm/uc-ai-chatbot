@@ -60,14 +60,14 @@ export default function BotCards({ res, onQuick }: { res: any; onQuick: (t: stri
       <div role="alert" className="anim-rise max-w-[95%] rounded-2xl border-2 border-danger bg-danger-bg p-4">
         <div className="mb-1 flex items-center gap-2 text-danger"><Icon name="alert" className="h-5 w-5" /><b className="text-[14px]">Safety first</b></div>
         <p className="text-[14px] font-semibold leading-5 text-ink">{res.text}</p>
-        <p className="mt-2 text-[12px] text-ink-soft">Once everyone is safe, tell me what happened and I will help with the next step.</p>
+        {!res.noFooter && <p className="mt-2 text-[12px] text-ink-soft">Once everyone is safe, tell me what happened and I will help with the next step.</p>}
       </div>
     );
 
   if (k === "reply")
     return (
       <>
-        <Bubble>{res.text}{res.help && <p className="mt-2 text-[13px] text-ink-soft">{res.help}</p>}</Bubble>
+        <Bubble>{res.text}{res.help && <p className="mt-2 text-[13px] text-ink-soft">{res.help}</p>}{res.note && <p className="mt-2 text-[12px] italic text-ink-soft">{res.note}</p>}</Bubble>
         {res.options?.length > 0 && (
           <div className="anim-rise flex flex-wrap gap-2">
             {res.options.map((q: string) => <button key={q} type="button" onClick={() => onQuick(q)} className="press min-h-[40px] rounded-full border border-line bg-white px-3 text-[13px] font-medium">{q}</button>)}

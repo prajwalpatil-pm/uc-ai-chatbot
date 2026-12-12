@@ -1,7 +1,7 @@
 import { generateText, Output } from "ai";
 import { NextResponse } from "next/server";
 import { Reply } from "../../../lib/schema";
-import { redact, safetyCheck, injectionCheck, validateOutput, findService, policies } from "../../../lib/rules";
+import { redact, safetyCheck, injectionCheck, validateOutput, findService, policies, oddRequest, onlyPersonal, PII_MSG, SECRET_MSG, PII_NOTE } from "../../../lib/rules";
 import { relatedFor } from "../../../lib/related";
 import { SYSTEM } from "../../../lib/prompt";
 import { main, fallback } from "../../../lib/models";
@@ -33,9 +33,11 @@ export async function POST(req: Request) {
   const raw: { role: string; text: string }[] = Array.isArray(body.messages)
     ? body.messages : body.message ? [{ role: "user", text: String(body.message) }] : [];
   let found = false;
+  let lastTypes: string[] = [];
   const turns: Turn[] = raw.slice(-10).map((m): Turn => {
     const r = redact(String(m.text ?? "").slice(0, 600));
     found = found || r.found;
+    lastTypes = r.types;
     return { role: m.role === "assistant" ? "assistant" : "user", content: r.text };
   }).filter((t) => t.content.trim());
   if (!turns.length || turns[turns.length - 1].role !== "user")
@@ -43,10 +45,16 @@ export async function POST(req: Request) {
 
   // guardrails run on the latest user message only
   const latest = turns[turns.length - 1].content;
+  const odd = oddRequest(latest);
+  if (odd) return NextResponse.json({ kind: odd.kind, text: odd.text, noFooter: !!odd.noFooter, redacted: found });
   const emergency = safetyCheck(latest);
   if (emergency) return NextResponse.json({ kind: "emergency", text: emergency, redacted: found });
   const flag = injectionCheck(latest);
   if (flag) return NextResponse.json({ kind: "refusal", text: REFUSAL[flag], redacted: found });
+
+  if (lastTypes.length && onlyPersonal(latest))
+    return NextResponse.json({ kind: "refusal", text: lastTypes.includes("secret") ? SECRET_MSG : PII_MSG, redacted: true });
+  const note = lastTypes.length ? PII_NOTE : null;
 
   let out: any = null, used = "none";
   const errors: string[] = [];
@@ -67,7 +75,7 @@ export async function POST(req: Request) {
   const services = (out.intent === "recommend" || out.intent === "steps")
     ? (out.service_ids ?? []).map((id: string) => findService(id)).filter(Boolean) : [];
   return NextResponse.json({
-    kind: "reply", used, redacted: found,
+    kind: "reply", used, redacted: found, note,
     intent: out.intent,
     text: String(out.reply).slice(0, 600),
     options: out.intent === "ask" || out.intent === "recommend" ? (out.options ?? []).slice(0, 4) : [],
