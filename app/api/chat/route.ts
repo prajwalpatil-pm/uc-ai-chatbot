@@ -92,7 +92,8 @@ export async function POST(req: Request) {
     : answer.handoff_show && noClarify && answer.owner === "landlord" ? "optional"
     : null;
   return NextResponse.json({
-    kind: "answer", used, firstPassValid, firstIssues, redacted: clean.found,
+    kind: "answer", used, firstPassValid, firstIssues,
+    job_name: (taxonomy as any[]).find((t) => t.id === answer.job_type)?.name ?? answer.job_type, redacted: clean.found,
     answer,
     handoff: mode
       ? {
