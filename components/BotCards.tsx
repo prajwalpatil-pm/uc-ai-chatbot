@@ -1,5 +1,16 @@
 "use client";
+import { useState } from "react";
 import Icon from "./Icon";
+import { downloadIcs } from "../lib/ics";
+
+function RemindBtn({ name, day, why, compact = false }: { name: string; day: number; why: string; compact?: boolean }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button type="button" onClick={() => { downloadIcs(`Check: ${name}`, `Reminder you set in UC AI: ${why}. Open UC AI to see what ${name} covers.`, day); setDone(true); }} className={`press inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-line bg-white px-3 text-[12.5px] font-semibold ${done ? "text-eta-emerald" : "text-ink"}`}>
+      <Icon name={done ? "check" : "bell"} className="h-4 w-4" />{done ? "Added to calendar" : compact ? `Remind me, day ${day}` : `Add reminder for day ${day}`}
+    </button>
+  );
+}
 
 function Bubble({ children }: { children: React.ReactNode }) {
   return <div className="anim-rise max-w-[92%] rounded-2xl rounded-tl-sm border border-accent-cyan bg-white px-4 py-3 text-[14px] leading-5 shadow-sm">{children}</div>;
@@ -34,6 +45,14 @@ function Guide({ guide, onQuick }: { guide: any; onQuick: (t: string) => void })
           )}
         </article>
       ))}
+      {guide.remind && (
+        <div className="rounded-2xl border border-line bg-white p-3 shadow-sm">
+          <div className="text-[11px] font-bold uppercase tracking-wide text-sky-deep">Want a nudge later?</div>
+          <p className="mt-1 text-[13px] leading-[18px]">Add a calendar reminder around day {guide.remind.day} to check <b>{guide.remind.name}</b>. {guide.remind.why}.</p>
+          <div className="mt-2"><RemindBtn name={guide.remind.name} day={guide.remind.day} why={guide.remind.why} /></div>
+          <p className="mt-1.5 text-[11px] text-ink-soft">One reminder, saved on your phone. Nothing is sent or stored by UC AI.</p>
+        </div>
+      )}
       {guide.related?.length > 0 && (
         <div className="rounded-2xl border border-line bg-white p-3 shadow-sm">
           <div className="text-[11px] font-bold uppercase tracking-wide text-sky-deep">You may also need</div>
@@ -61,6 +80,27 @@ export default function BotCards({ res, onQuick }: { res: any; onQuick: (t: stri
         <div className="mb-1 flex items-center gap-2 text-danger"><Icon name="alert" className="h-5 w-5" /><b className="text-[14px]">Safety first</b></div>
         <p className="text-[14px] font-semibold leading-5 text-ink">{res.text}</p>
         {!res.noFooter && <p className="mt-2 text-[12px] text-ink-soft">Once everyone is safe, tell me what happened and I will help with the next step.</p>}
+      </div>
+    );
+
+  if (k === "movein")
+    return (
+      <div className="anim-rise flex max-w-[95%] flex-col gap-2">
+        <Bubble>{res.text}{res.note && <p className="mt-2 text-[12px] italic text-ink-soft">{res.note}</p>}</Bubble>
+        <div className="rounded-2xl border border-line bg-white p-3 shadow-sm">
+          <div className="text-[11px] font-bold uppercase tracking-wide text-sky-deep">Your first 90 days</div>
+          <ol className="mt-2 space-y-2">
+            {res.items.map((m: any) => (
+              <li key={m.id} className="rounded-xl bg-tile p-2.5">
+                <button type="button" onClick={() => onQuick(`Tell me about ${m.label}`)} className="press flex w-full items-start gap-3 text-left">
+                  <span className="flex h-8 min-w-[44px] items-center justify-center rounded-full bg-ink px-2 text-[11px] font-bold text-white">Day {m.day}</span>
+                  <span className="min-w-0 flex-1"><b className="block text-[13px] leading-4">{m.label}</b><span className="block text-[12px] leading-4 text-ink-soft">{m.why}</span></span>
+                </button>
+                <div className="mt-1.5 pl-[56px]"><RemindBtn compact name={m.label} day={m.day} why={m.why} /></div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     );
 

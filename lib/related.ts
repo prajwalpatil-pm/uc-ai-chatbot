@@ -55,3 +55,31 @@ export function relatedFor(ids: string[], limit = 3) {
   }
   return out.slice(0, limit);
 }
+
+// One optional follow-up reminder per anchor service, always inside the 90-day window.
+// Timing is editorial judgement (typical upkeep), not UC booking data.
+const REMIND: Record<string, [string, number]> = {
+  "01": ["24", 60], "02": ["04", 75], "03": ["10", 60], "04": ["02", 75], "07": ["13", 60], "08": ["13", 60],
+  "10": ["13", 45], "13": ["10", 45], "18": ["25", 45], "19": ["25", 45], "20": ["25", 45], "21": ["22", 30], "22": ["31", 45],
+  "23": ["24", 45], "24": ["01", 60], "25": ["21", 30], "27": ["21", 30], "29": ["27", 30], "36": ["37", 45], "38": ["37", 45],
+};
+export function reminderFor(ids: string[]) {
+  for (const id of ids) {
+    const key = id.replace("svc_", "");
+    let to = REMIND[key]?.[0], day = REMIND[key]?.[1] ?? 60;
+    let why = "";
+    if (!to) { const r = relatedFor([id], 1)[0]; if (!r) continue; to = r.id.replace("svc_", ""); why = r.why; }
+    else why = (R[key] ?? []).find(([x]) => x === to)?.[1] ?? "A common follow-up";
+    const s = SERVICES.find((x) => x.id === "svc_" + to);
+    if (s) return { id: s.id, name: short(s.name), day, why };
+  }
+  return null;
+}
+
+export const MOVE_IN = [
+  { day: 7, id: "svc_15", label: "Electrician check", why: "Make sure switches, sockets and lights work" },
+  { day: 15, id: "svc_18", label: "Home deep cleaning", why: "Start fresh in a home others have lived in" },
+  { day: 30, id: "svc_25", label: "Pest control", why: "Kitchens and bathrooms are the usual entry points" },
+  { day: 45, id: "svc_23", label: "Sofa and fan cleaning", why: "Dust settles in fabric and fans over time" },
+  { day: 60, id: "svc_01", label: "AC check-up", why: "Good to check before heavy use, if you have an AC" },
+];

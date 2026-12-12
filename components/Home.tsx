@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { getLast, clearLast, Last } from "../lib/last";
 import Icon from "./Icon";
 import Mascot from "./Mascot";
 import { SERVICES, svcUrl } from "../lib/services";
@@ -17,7 +18,7 @@ const GRID: { label: string; g: string; to: string; tab?: string }[] = [
 ];
 const CHIPS = ["AC not cooling?", "Tap dripping?", "Damp wall?", "Geyser not heating?", "Cockroaches?"];
 const SLIDES = [
-  { t: "What help do you need?", s: "Tell UC AI in a few words and get the right service.", q: "", c: "from-sky-deep to-[#0b5d6b]" },
+  { t: "Just moved in?", s: "Get a simple first-90-days plan for your new home.", q: "I just moved into a new home", c: "from-sky-deep to-[#0b5d6b]" },
   { t: "Find the right service", s: "Repairs, cleaning, painting, salon and more.", q: "", c: "from-[#18181b] to-sky-deep" },
   { t: "Know how to book", s: "Get the booking steps for the service you pick.", q: "", c: "from-[#0b5d6b] to-eta-emerald" },
 ];
@@ -25,6 +26,8 @@ const SLIDES = [
 export default function Home({ ask, go }: { ask: (t: string) => void; go: (to: string, tab?: string) => void }) {
   const [q, setQ] = useState("");
   const [slide, setSlide] = useState(0);
+  const [last, setLast] = useState<Last | null>(null);
+  useEffect(() => setLast(getLast()), []);
   const sc = useRef<HTMLDivElement>(null);
   const term = q.trim().toLowerCase();
   const hits = term.length > 1 ? SERVICES.filter((s) => (s.name + " " + s.category + " " + (s.covers ?? "")).toLowerCase().includes(term)).slice(0, 5) : [];
@@ -51,6 +54,13 @@ export default function Home({ ask, go }: { ask: (t: string) => void; go: (to: s
             {hits.map((s) => (
               <a key={s.id} href={svcUrl(s)} target="_blank" rel="noopener noreferrer" className="press flex min-h-[48px] w-full items-center gap-3 border-b border-line px-4 text-left text-[14px] last:border-0"><span className={`flex h-8 w-8 items-center justify-center rounded-lg ${tint(s.name)}`}><Icon name={glyphFor(s.name)} className="h-4 w-4" /></span><span className="min-w-0 flex-1 truncate">{short(s.name)}</span><span className="text-[11px] text-ink-soft">{catShort(s.category)}</span></a>
             ))}
+          </div>
+        )}
+        {last && (
+          <div className="anim-rise mt-3 flex items-center gap-2 rounded-2xl border border-line bg-white p-2 pl-3 shadow-sm">
+            <Icon name="history" className="h-4 w-4 shrink-0 text-sky-deep" />
+            <button type="button" onClick={() => ask(`I need ${last.name} again`)} className="press min-h-[40px] flex-1 text-left text-[13px] font-semibold">Need {last.name} again?</button>
+            <button type="button" onClick={() => { clearLast(); setLast(null); }} aria-label="Forget this" className="press flex h-9 w-9 items-center justify-center text-ink-soft"><Icon name="close" className="h-4 w-4" /></button>
           </div>
         )}
         <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">

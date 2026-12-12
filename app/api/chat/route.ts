@@ -2,7 +2,9 @@ import { generateText, Output } from "ai";
 import { NextResponse } from "next/server";
 import { Reply } from "../../../lib/schema";
 import { redact, safetyCheck, injectionCheck, validateOutput, findService, policies, oddRequest, onlyPersonal, PII_MSG, SECRET_MSG, PII_NOTE } from "../../../lib/rules";
-import { relatedFor } from "../../../lib/related";
+import { relatedFor, reminderFor, MOVE_IN } from "../../../lib/related";
+import { SERVICES } from "../../../lib/services";
+import { short } from "../../../lib/ui";
 import { SYSTEM } from "../../../lib/prompt";
 import { main, fallback } from "../../../lib/models";
 
@@ -56,6 +58,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ kind: "refusal", text: lastTypes.includes("secret") ? SECRET_MSG : PII_MSG, redacted: true });
   const note = lastTypes.length ? PII_NOTE : null;
 
+  const MOVED = /(just|recently)?\s*moved (in|into)|moving (in|into)|new (flat|house|home|apartment)|shifted (to|into)|first (90|ninety) days|move[- ]in\b/i;
+  const PROBLEM = /(not (working|cooling|heating|draining)|leak|broken|repair|clean|paint|install|problem|issue|dripping|stopped|smell|crack|damp|pest)/i;
+  if (MOVED.test(latest) && !PROBLEM.test(latest))
+    return NextResponse.json({
+      kind: "movein", redacted: found, note,
+      text: "Congrats on the new home! Here is a simple first-90-days plan. It is typical home upkeep, not booking data. Tap any item to see what is covered, or add a reminder to your calendar.",
+      items: MOVE_IN.map((m) => ({ ...m, name: short(SERVICES.find((x) => x.id === m.id)?.name ?? m.label) })),
+    });
+
   let out: any = null, used = "none";
   const errors: string[] = [];
   for (const [name, m] of [["main", main], ["fallback", fallback]] as const) {
@@ -84,6 +95,7 @@ export async function POST(req: Request) {
       ? {
           showSteps: out.intent === "steps",
           related: relatedFor(services.map((x: any) => x.id)),
+          remind: out.intent === "steps" ? reminderFor(services.map((x: any) => x.id)) : null,
           services: services.map((x: any) => ({ id: x.id, name: x.name, category: x.category, covers: (x.covers?.length ? x.covers : [x.description].filter(Boolean)).slice(0, 5), note: x.note, steps: out.intent === "steps" ? (x.verified_steps ?? []).slice(0, 6) : [] })),
           gateNote: out.intent !== "steps" ? null : "After these, Urban Company asks you to log in and enter your address and payment. Those screens are not public, so UC AI cannot describe them.",
         }

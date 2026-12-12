@@ -4,15 +4,18 @@ import Icon from "./Icon";
 import Mascot from "./Mascot";
 import Sheet from "./Sheet";
 import BotCards from "./BotCards";
+import { getLast, setLast, clearLast, Last } from "../lib/last";
 
 type Msg = { role: "user" | "bot"; text?: string; res?: any };
-const STARTERS = ["AC not cooling", "Plumber needed", "Home cleaning", "Salon at home", "Painting"];
+const STARTERS = ["Just moved in?", "AC not cooling", "Plumber needed", "Home cleaning", "Salon at home"];
 
 export default function ChatSheet({ open, onClose, query }: { open: boolean; onClose: () => void; query: { text: string; nonce: number } | null }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState("");
+  const [last, setLastState] = useState<Last | null>(null);
+  useEffect(() => { if (open) setLastState(getLast()); }, [open, msgs.length]);
   const endRef = useRef<HTMLDivElement>(null);
   const lastNonce = useRef<number>(-1);
 
@@ -29,6 +32,7 @@ export default function ChatSheet({ open, onClose, query }: { open: boolean; onC
       const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages }) });
       const res = await r.json();
       setMsgs((m) => [...m, { role: "bot", res }]);
+      const nm = res?.guide?.services?.[0]?.name; if (nm) setLast(String(nm).split("/")[0].replace(/\s*\(.*?\)\s*/g, " ").trim());
     } catch {
       setMsgs((m) => [...m, { role: "bot", res: { kind: "error", text: "Network problem. Please check your connection and try again." } }]);
     }
@@ -66,9 +70,16 @@ export default function ChatSheet({ open, onClose, query }: { open: boolean; onC
         <div className="anim-rise max-w-[88%] rounded-2xl rounded-tl-sm border border-accent-cyan bg-surface px-4 py-3 text-[14px] leading-5 shadow-sm">
           Hi! What help do you need today?
         </div>
+        {msgs.length === 0 && last && (
+          <div className="anim-rise flex max-w-[92%] items-center gap-2 rounded-2xl border border-line bg-white p-2 pl-3 shadow-sm">
+            <Icon name="history" className="h-4 w-4 shrink-0 text-sky-deep" />
+            <button type="button" onClick={() => send(`I need ${last.name} again`)} className="press min-h-[40px] flex-1 text-left text-[13px] font-semibold">Need {last.name} again?</button>
+            <button type="button" onClick={() => { clearLast(); setLastState(null); }} aria-label="Forget this" className="press flex h-9 w-9 items-center justify-center text-ink-soft"><Icon name="close" className="h-4 w-4" /></button>
+          </div>
+        )}
         {msgs.length === 0 && (
           <div className="anim-rise flex flex-wrap gap-2">
-            {STARTERS.map((q) => <button key={q} type="button" onClick={() => send(q)} className="press min-h-[40px] rounded-full border border-line bg-white px-3 text-[13px] font-medium">{q}</button>)}
+            {STARTERS.map((q) => <button key={q} type="button" onClick={() => send(q === "Just moved in?" ? "I just moved into a new home" : q)} className="press min-h-[40px] rounded-full border border-line bg-white px-3 text-[13px] font-medium">{q}</button>)}
           </div>
         )}
         {msgs.map((m, i) =>

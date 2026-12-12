@@ -17,6 +17,8 @@ const P: Record<string, string> = {
   camera: "M4 8h3l2-3h6l2 3h3v11H4V8zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z",
   pin: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z",
   check: "M5 13l4 4 10-10",
+  bell: "M6 16V11a6 6 0 0112 0v5l2 2H4l2-2zM10 21h4",
+  history: "M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5M12 7v5l3 2",
   // glyphs for tiles
   ac: "M3 6h18v8H3zM7 17l-1 3M12 17v3M17 17l1 3M7 10h10",
   drop: "M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z",
